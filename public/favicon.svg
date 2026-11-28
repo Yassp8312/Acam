@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Logo provisional: sustituir por el logo oficial de la ACAM con el mismo nombre de archivo -->
+  <rect width="64" height="64" rx="10" fill="#C8102E"/>
+  <rect x="6" y="27" width="52" height="10" fill="#fff"/>
+  <rect x="24" y="21" width="16" height="22" rx="2" fill="#fff" stroke="#C8102E" stroke-width="2.5"/>
+  <path d="M28 43 L22 58 L28 58 L32 46 Z M36 43 L42 58 L36 58 L32 46 Z" fill="#fff"/>
+</svg>

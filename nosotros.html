@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <!-- @include head -->
+    <title>Nosotros · ACAM</title>
+    <meta name="description" content="Historia, misión y valores de la Asociación Cubana de Artes Marciales." />
+    <meta property="og:title" content="Nosotros · ACAM" />
+    <meta property="og:description" content="Historia, misión y valores de la Asociación Cubana de Artes Marciales." />
+  </head>
+  <body data-page="nosotros">
+    <!-- @include header -->
+    <main id="contenido">
+      <section class="page-hero">
+        <div class="wrap">
+          <nav class="crumb" aria-label="Ruta"><a href="./">Inicio</a><span aria-hidden="true">/</span><span>Nosotros</span></nav>
+          <h1 class="page-title">Nosotros</h1>
+          
+          <p class="page-lead" data-bind="sobre_intro"></p>
+        </div>
+        <div class="belt belt-thin" aria-hidden="true"><div class="belt-band"></div></div>
+      </section>
+
+      <section class="section" aria-labelledby="t-hist">
+        <div class="wrap prose-grid">
+          <h2 id="t-hist" class="h2">Historia</h2>
+          <div class="prose" id="historia"></div>
+        </div>
+      </section>
+
+      <section class="section section-grey" aria-labelledby="t-mis">
+        <div class="wrap prose-grid">
+          <h2 id="t-mis" class="h2">Misión</h2>
+          <blockquote class="mission mission-lg"><p data-bind="mision"></p></blockquote>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="t-val">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="t-val" class="h2">Valores</h2>
+            <p>Lo que se aprende en el tatami tiene que notarse fuera de él.</p>
+          </div>
+          <ul class="values" id="valores"></ul>
+        </div>
+      </section>
+
+      <section class="section section-tight" aria-label="Más sobre la asociación">
+        <div class="wrap"><div class="next-links">
+          <a href="./directiva.html"><span>Quién dirige la ACAM</span><strong>Directiva</strong></a>
+          <a href="./eventos.html"><span>Momentos clave desde 2021</span><strong>Eventos</strong></a>
+          <a href="./disciplinas.html"><span>Los seis grupos de artes marciales</span><strong>Disciplinas</strong></a>
+        </div></div>
+      </section>
+
+      <!-- @include join -->
+    </main>
+    <!-- @include footer -->
+    <script type="module" src="./src/pages/nosotros.js"></script>
+  </body>
+</html>
