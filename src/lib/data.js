@@ -9,6 +9,7 @@ const FALLBACK = {
   eventos: withIds(seed.eventos),
   directiva: withIds(seed.directiva),
   noticias: withIds(seed.noticias),
+  artes: withIds(seed.artes).map(({ grupo, ...a }) => ({ ...a, disciplina_id: grupo })),
 };
 
 async function fromDb(table, build) {
@@ -44,6 +45,19 @@ export async function getValores() {
 export async function getDisciplinas() {
   return (await fromDb('disciplinas', (q) => q.order('orden'))) ?? [...FALLBACK.disciplinas].sort(byOrden);
 }
+
+const byNombre = (a, b) => a.nombre.localeCompare(b.nombre, 'es');
+
+/** Todas las artes marciales, ordenadas por grupo y orden */
+export async function getArtes() {
+  const db = await fromDb('artes', (q) => q.order('disciplina_id').order('orden'));
+  return db ?? [...FALLBACK.artes].sort((a, b) => a.disciplina_id - b.disciplina_id || byOrden(a, b));
+}
+
+export const artesDe = (artes, disciplinaId) =>
+  artes.filter((a) => String(a.disciplina_id) === String(disciplinaId)).sort(byOrden);
+
+export const ordenAlfabetico = (list) => [...list].sort(byNombre);
 
 /** Eventos en orden cronológico. `ultimos` = los N más recientes (siguen en orden cronológico). */
 export async function getEventos({ ultimos } = {}) {

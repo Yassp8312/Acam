@@ -19,9 +19,26 @@
         <div class="belt belt-thin" aria-hidden="true"><div class="belt-band"></div></div>
       </section>
 
-      <section class="section" aria-label="Grupos de disciplinas">
+      <section class="section section-search" aria-label="Buscar un arte marcial">
         <div class="wrap">
-          <div class="disc-list disc-list-light" id="disciplinas-list"></div>
+          <form class="search" role="search" id="buscador">
+            <label for="q">Busca un arte marcial</label>
+            <div class="search-row">
+              <input id="q" name="q" type="search" placeholder="Ejemplo: karate, tai chi, capoeira" autocomplete="off" />
+              <button type="button" class="btn btn-line" id="q-clear" hidden>Borrar búsqueda</button>
+            </div>
+            <p class="search-status" id="q-status" role="status" aria-live="polite"></p>
+          </form>
+          <nav class="group-index" aria-label="Ir a un grupo" id="group-index"></nav>
+        </div>
+      </section>
+
+      <section class="section section-groups" aria-label="Disciplinas por grupo">
+        <div class="wrap" id="grupos"></div>
+        <div class="wrap" id="sin-resultados" hidden>
+          <div class="empty-note">
+            <p>No encontramos ningún arte marcial con ese nombre. Si tu disciplina no aparece, <a href="./contacto.html?asunto=Afiliación">escríbenos</a> y te decimos cómo afiliarla.</p>
+          </div>
         </div>
       </section>
 

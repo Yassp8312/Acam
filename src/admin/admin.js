@@ -60,7 +60,8 @@ function renderLogin(msg = '') {
 /* ============ Shell ============ */
 const SECCIONES = [
   ['ajustes', 'Textos y contacto'],
-  ['disciplinas', 'Disciplinas'],
+  ['disciplinas', 'Grupos de disciplinas'],
+  ['artes', 'Artes marciales'],
   ['eventos', 'Eventos'],
   ['directiva', 'Directiva'],
   ['noticias', 'Noticias'],
@@ -122,6 +123,11 @@ function fieldHtml(f, value) {
       return `<label class="fld fld-sm" for="${id}">${esc(f.label)}<input id="${id}" type="number" name="${f.key}" value="${esc(v)}" /></label>`;
     case 'tags':
       return `<label class="fld" for="${id}">${esc(f.label)}<input id="${id}" name="${f.key}" value="${esc((v || []).join(', '))}" /></label>`;
+    case 'select':
+      return `<label class="fld" for="${id}">${esc(f.label)}<select id="${id}" name="${f.key}" ${req}>
+        <option value="">Elige una opción</option>
+        ${(f.options || []).map((o) => `<option value="${esc(o.value)}" ${String(o.value) === String(v) ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}
+      </select></label>`;
     case 'checkbox':
       return `<label class="fld-check"><input type="checkbox" name="${f.key}" ${v ? 'checked' : ''} /> ${esc(f.label)}</label>`;
     case 'image': {
@@ -177,6 +183,7 @@ function readForm(form, campos) {
     const el = form.elements[f.key];
     if (f.type === 'checkbox') out[f.key] = el.checked;
     else if (f.type === 'number') out[f.key] = el.value === '' ? 0 : Number(el.value);
+    else if (f.type === 'select') out[f.key] = el.value === '' ? null : Number(el.value);
     else if (f.type === 'tags') out[f.key] = el.value.split(',').map((s) => s.trim()).filter(Boolean);
     else out[f.key] = el.value.trim();
   }
@@ -211,14 +218,17 @@ async function viewTabla(tabla) {
   const cfg = TABLAS[tabla];
   const main = $('#main');
   main.innerHTML = `<h1>${cfg.titulo}</h1><p class="muted">Cargando…</p>`;
-  const { data, error } = await supabase.from(tabla).select('*').order(cfg.orden.col, { ascending: cfg.orden.asc });
+  let q = supabase.from(tabla).select(cfg.select || '*');
+  for (const o of cfg.orden) q = q.order(o.col, { ascending: o.asc });
+  const { data, error } = await q;
   if (error) return (main.innerHTML = `<h1>${cfg.titulo}</h1><p class="err">${esc(error.message)}</p>`);
 
   main.innerHTML = `
     <header class="main-head">
       <h1>${cfg.titulo}</h1>
-      <button class="btn" data-new>Añadir ${cfg.singular}</button>
+      <button class="btn" data-new>${cfg.nuevo || `Añadir ${cfg.singular}`}</button>
     </header>
+    ${cfg.ayuda ? `<p class="muted help">${esc(cfg.ayuda)}</p>` : ''}
     ${
       data.length
         ? `<ul class="rows">${data
@@ -229,7 +239,7 @@ async function viewTabla(tabla) {
                 <button class="link danger" data-del="${r.id}">Eliminar</button></div></li>`;
             })
             .join('')}</ul>`
-        : `<div class="panel empty"><p>Todavía no hay ${cfg.titulo.toLowerCase()}.</p><button class="btn" data-new>Añadir ${cfg.singular}</button></div>`
+        : `<div class="panel empty"><p>Todavía no hay ${cfg.titulo.toLowerCase()}.</p><button class="btn" data-new>${cfg.nuevo || `Añadir ${cfg.singular}`}</button></div>`
     }`;
 
   main.onclick = async (e) => {
@@ -242,16 +252,20 @@ async function viewTabla(tabla) {
       const row = data.find((r) => String(r.id) === del.dataset.del);
       if (!confirm(`¿Eliminar "${cfg.lista(row)[0]}"? No se puede deshacer.`)) return;
       const { error } = await supabase.from(tabla).delete().eq('id', row.id);
-      if (error) return toast('No se eliminó: ' + error.message, 'err');
+      if (error) return toast(error.code === '23503' && cfg.errorBorrar ? cfg.errorBorrar : 'No se eliminó: ' + error.message, 'err');
       toast('Eliminado');
       viewTabla(tabla);
     }
   };
 }
 
-function editor(tabla, row) {
+async function editor(tabla, row) {
   const cfg = TABLAS[tabla];
   const main = $('#main');
+  for (const f of cfg.campos.filter((c) => c.type === 'select')) {
+    const { data: opts } = await supabase.from(f.from).select(`id, ${f.optionLabel}`).order('orden');
+    f.options = (opts || []).map((o) => ({ value: o.id, label: o[f.optionLabel] }));
+  }
   const defaults = { publicado: true, fecha: new Date().toISOString().slice(0, 10), orden: 0 };
   const r = row || defaults;
   main.onclick = null;
@@ -286,7 +300,7 @@ function editor(tabla, row) {
     const { error } = await q;
     btn.disabled = false;
     if (error) return toast('No se guardó: ' + error.message, 'err');
-    toast(row ? 'Cambios guardados' : `${cfg.singular[0].toUpperCase() + cfg.singular.slice(1)} añadido`);
+    toast(row ? 'Cambios guardados' : 'Añadido correctamente');
     viewTabla(tabla);
   });
 }

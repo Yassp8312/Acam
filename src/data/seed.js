@@ -35,7 +35,6 @@ export const disciplinas = [
     escritura: '武道',
     descripcion:
       'El budō japonés une técnica y formación del carácter. Desde el golpeo del karate hasta las proyecciones del judo y la armonía del aikido, estas artes llegaron a Cuba hace décadas y hoy tienen una de las comunidades más grandes del país.',
-    artes: ['Karate', 'Judo', 'Aikido', 'Kendo'],
     orden: 1,
   },
   {
@@ -43,7 +42,6 @@ export const disciplinas = [
     escritura: '武術',
     descripcion:
       'El wushu reúne cientos de estilos con siglos de historia. Combina formas, trabajo de combate y cultivo de la energía interna, desde la explosividad del kung fu hasta la calma del tai chi.',
-    artes: ['Kung Fu', 'Tai Chi', 'Wing Chun'],
     orden: 2,
   },
   {
@@ -51,7 +49,6 @@ export const disciplinas = [
     escritura: '무도',
     descripcion:
       'Reconocidas por su trabajo de piernas, velocidad y precisión. El taekwondo es deporte olímpico; el hapkido añade luxaciones, proyecciones y defensa personal.',
-    artes: ['Taekwondo', 'Hapkido'],
     orden: 3,
   },
   {
@@ -59,7 +56,6 @@ export const disciplinas = [
     escritura: 'MMA',
     descripcion:
       'Integran golpeo, lucha de pie y trabajo en el suelo en un mismo sistema. Incluyen también los programas de defensa personal enfocados en situaciones reales.',
-    artes: ['MMA', 'Sistemas de defensa personal'],
     orden: 4,
   },
   {
@@ -67,7 +63,6 @@ export const disciplinas = [
     escritura: 'XX',
     descripcion:
       'Sistemas creados en el siglo XX y XXI que recogen principios de varias tradiciones y los adaptan a la práctica contemporánea, deportiva o de defensa.',
-    artes: ['Kickboxing', 'Krav Maga', 'Jeet Kune Do'],
     orden: 5,
   },
   {
@@ -75,9 +70,46 @@ export const disciplinas = [
     escritura: '+',
     descripcion:
       'Estilos de otras regiones del mundo y modalidades afiliadas que enriquecen la diversidad marcial de Cuba. La asociación incorpora nuevas artes a medida que se afilian sus escuelas.',
-    artes: ['Capoeira', 'Muay Thai', 'Sambo'],
     orden: 6,
   },
+];
+
+// Cada arte pertenece a un grupo: `grupo` es la posición del grupo en `disciplinas` (1 = japonesas…)
+export const artes = [
+  { grupo: 1, nombre: 'Karate', origen: 'Okinawa, Japón', orden: 1,
+    descripcion: 'Arte de golpeo con puños, codos, rodillas y piernas, nacido en Okinawa y extendido por todo Japón a principios del siglo XX.\n\nSu entrenamiento se divide en tres pilares: kihon (técnica básica), kata (formas) y kumite (combate). Es deporte olímpico y una de las artes marciales con más practicantes en Cuba.' },
+  { grupo: 1, nombre: 'Judo', origen: 'Japón', orden: 2,
+    descripcion: 'Creado por Jigoro Kano en 1882 a partir de varias escuelas de jiu-jitsu. Se basa en proyecciones, inmovilizaciones, luxaciones y estrangulaciones, siempre aprovechando el equilibrio y la fuerza del rival.\n\nEs olímpico desde 1964 y Cuba tiene una de las escuelas de judo más fuertes del mundo.' },
+  { grupo: 1, nombre: 'Aikido', origen: 'Japón', orden: 3,
+    descripcion: 'Desarrollado por Morihei Ueshiba en el siglo XX. Busca neutralizar al atacante redirigiendo su fuerza mediante desplazamientos circulares, luxaciones y proyecciones.\n\nNo tiene competición: se entrena en parejas y pone el acento en el control y en no dañar innecesariamente al otro.' },
+  { grupo: 1, nombre: 'Kendo', origen: 'Japón', orden: 4,
+    descripcion: 'La esgrima japonesa moderna, heredera de las técnicas de sable de los samuráis. Se practica con un sable de bambú (shinai) y una armadura protectora (bogu).\n\nCombina velocidad, precisión y una fuerte disciplina en la etiqueta y el espíritu del combate.' },
+  { grupo: 2, nombre: 'Kung Fu', origen: 'China', orden: 1,
+    descripcion: 'Nombre con el que se conoce popularmente al wushu, el conjunto de artes marciales chinas. Reúne cientos de estilos, desde los del templo Shaolin hasta las escuelas familiares del sur.\n\nSe entrena con formas (taolu), trabajo de combate y, en muchos estilos, armas tradicionales.' },
+  { grupo: 2, nombre: 'Tai Chi', origen: 'China', orden: 2,
+    descripcion: 'El taijiquan es un arte marcial interno de movimientos lentos, continuos y circulares. Hoy se practica sobre todo por sus beneficios para la salud, el equilibrio y la concentración, pero conserva sus aplicaciones de combate.\n\nEs accesible a cualquier edad. Sus estilos más conocidos son Chen y Yang.' },
+  { grupo: 2, nombre: 'Wing Chun', origen: 'Sur de China', orden: 3,
+    descripcion: 'Estilo de combate a corta distancia que protege la línea central del cuerpo y ataca y defiende al mismo tiempo.\n\nSu ejercicio más característico es el chi sau (manos pegajosas), que entrena la sensibilidad y los reflejos. Lo popularizó el maestro Ip Man.' },
+  { grupo: 3, nombre: 'Taekwondo', origen: 'Corea', orden: 1,
+    descripcion: 'Arte marcial coreano famoso por la variedad, la altura y la velocidad de sus patadas. Combina formas (poomsae), combate y rompimientos.\n\nEs deporte olímpico desde Sídney 2000 y Cuba ha logrado medallas en esta disciplina.' },
+  { grupo: 3, nombre: 'Hapkido', origen: 'Corea', orden: 2,
+    descripcion: 'Sistema completo de defensa personal que mezcla patadas y golpes con luxaciones, proyecciones y control de articulaciones.\n\nSu principio es usar la energía del agresor en su contra, por lo que resulta eficaz sin depender de la fuerza física.' },
+  { grupo: 4, nombre: 'MMA', origen: 'Internacional', orden: 1,
+    descripcion: 'Las artes marciales mixtas son un deporte de combate que permite golpeo de pie, derribos y lucha en el suelo dentro de un mismo enfrentamiento.\n\nSus practicantes combinan normalmente boxeo, muay thai, lucha y jiu-jitsu.' },
+  { grupo: 4, nombre: 'Sistemas de defensa personal', origen: 'Internacional', orden: 2,
+    descripcion: 'Programas orientados a situaciones reales: prevención, lectura del entorno, escapes de agarres y respuesta ante agresiones.\n\nPriorizan técnicas simples que se aprenden rápido y funcionan bajo estrés, sin enfoque competitivo.' },
+  { grupo: 5, nombre: 'Kickboxing', origen: 'Japón y Estados Unidos', orden: 1,
+    descripcion: 'Deporte de combate de pie que combina los golpes de puño del boxeo con patadas. Surgió entre las décadas de 1960 y 1970.\n\nSe practica en varias modalidades según las técnicas permitidas, y es muy usado para la preparación física.' },
+  { grupo: 5, nombre: 'Krav Maga', origen: 'Israel', orden: 2,
+    descripcion: 'Sistema de defensa personal desarrollado por Imi Lichtenfeld a mediados del siglo XX.\n\nSe centra en neutralizar amenazas de forma rápida y directa, incluidas situaciones con armas o varios agresores.' },
+  { grupo: 5, nombre: 'Jeet Kune Do', origen: 'Estados Unidos', orden: 3,
+    descripcion: 'Filosofía de combate creada por Bruce Lee en 1967. Rechaza los estilos rígidos y propone quedarse con lo que funciona de cada arte.\n\nSe basa en la economía de movimientos, la interceptación y la adaptación al rival.' },
+  { grupo: 6, nombre: 'Capoeira', origen: 'Brasil', orden: 1,
+    descripcion: 'Arte de raíz afrobrasileña que une lucha, danza, acrobacia y música. Se juega en la roda, un círculo donde los practicantes se enfrentan al ritmo del berimbau.\n\nDesarrolla agilidad, flexibilidad y un fuerte sentido comunitario.' },
+  { grupo: 6, nombre: 'Muay Thai', origen: 'Tailandia', orden: 2,
+    descripcion: 'Conocido como el arte de las ocho extremidades porque usa puños, codos, rodillas y piernas. Incluye también el trabajo en el clinch.\n\nEs uno de los sistemas de golpeo más completos y la base de muchos peleadores de MMA.' },
+  { grupo: 6, nombre: 'Sambo', origen: 'Unión Soviética', orden: 3,
+    descripcion: 'Creado en la Unión Soviética en las décadas de 1920 y 1930, combina técnicas de judo y de luchas tradicionales.\n\nTiene una modalidad deportiva, centrada en proyecciones y luxaciones de piernas, y otra de combate, que añade golpes.' },
 ];
 
 export const eventos = [

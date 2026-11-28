@@ -2,21 +2,51 @@
 import { esc, safeUrl, fechaLarga, mesAnio, iniciales } from './util.js';
 
 export const disciplinaUrl = (d) => `./disciplina.html?id=${encodeURIComponent(d.id)}`;
+export const arteUrl = (a) => `./arte.html?id=${encodeURIComponent(a.id)}`;
 export const noticiaUrl = (n) => `./noticia.html?id=${encodeURIComponent(n.id)}`;
 
-/** Lista de disciplinas como filas enlazadas */
-export function disciplinaRows(list, { compact = false } = {}) {
+/** Primer párrafo recortado, para tarjetas */
+export const extracto = (txt, max = 150) => {
+  const p = String(txt ?? '').split(/\n{2,}/)[0].trim();
+  return p.length > max ? p.slice(0, p.lastIndexOf(' ', max)).replace(/[,;:.]$/, '') + '…' : p;
+};
+
+/** Lista de disciplinas (grupos) como filas enlazadas. `artes` = todas las artes, para listar sus nombres */
+export function disciplinaRows(list, { compact = false, artes = [] } = {}) {
   return list
     .map((d) => {
-      const artes = Array.isArray(d.artes) ? d.artes : [];
+      const nombres = artes
+        .filter((a) => String(a.disciplina_id) === String(d.id))
+        .sort((a, b) => (a.orden ?? 0) - (b.orden ?? 0))
+        .map((a) => a.nombre);
       return `
       <a class="disc-row${compact ? ' is-compact' : ''}" href="${disciplinaUrl(d)}">
         <span class="disc-script" aria-hidden="true">${esc(d.escritura)}</span>
         <span class="disc-main">
           <span class="disc-name">${esc(d.nombre)}</span>
-          <span class="disc-arts">${artes.map(esc).join(', ')}</span>
+          <span class="disc-arts">${nombres.map(esc).join(', ')}</span>
         </span>
-        <span class="disc-go">Ver disciplina</span>
+        <span class="disc-go">Ver grupo</span>
+      </a>`;
+    })
+    .join('');
+}
+
+/** Tarjetas de artes marciales enlazadas a su página */
+export function arteCards(list, { headingLevel = 3 } = {}) {
+  const h = `h${headingLevel}`;
+  return list
+    .map((a) => {
+      const img = safeUrl(a.imagen_url);
+      return `
+      <a class="arte-card" href="${arteUrl(a)}">
+        ${img ? `<img src="${esc(img)}" alt="" loading="lazy" />` : ''}
+        <span class="arte-card-body">
+          <${h} class="arte-card-name">${esc(a.nombre)}</${h}>
+          ${a.origen ? `<span class="arte-card-origen">${esc(a.origen)}</span>` : ''}
+          <span class="arte-card-text">${esc(extracto(a.descripcion))}</span>
+          <span class="arte-card-go" aria-hidden="true">Leer más</span>
+        </span>
       </a>`;
     })
     .join('');

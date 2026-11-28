@@ -1,6 +1,6 @@
 // Definición de lo que se puede editar en el panel.
 // Para añadir un campo nuevo: créalo en la tabla de Supabase y añádelo aquí.
-// Tipos: text, textarea, date, number, tags, image, checkbox
+// Tipos: text, textarea, date, number, tags, image, checkbox, select (opciones de otra tabla)
 
 export const AJUSTES = [
   { key: 'hero_titulo', label: 'Título principal (portada)', type: 'text' },
@@ -19,23 +19,43 @@ export const AJUSTES = [
 
 export const TABLAS = {
   disciplinas: {
-    titulo: 'Disciplinas',
-    singular: 'disciplina',
-    orden: { col: 'orden', asc: true },
-    lista: (r) => [r.nombre, `${(r.artes || []).length} estilos`],
+    titulo: 'Grupos de disciplinas',
+    singular: 'grupo',
+    nuevo: 'Añadir grupo',
+    ayuda: 'Los grandes grupos (japonesas, chinas…). Cada grupo tiene su página. Las artes marciales de cada grupo se gestionan en "Artes marciales".',
+    select: '*, artes(count)',
+    orden: [{ col: 'orden', asc: true }],
+    lista: (r) => [r.nombre, `${r.artes?.[0]?.count ?? 0} artes marciales`],
+    errorBorrar: 'Este grupo todavía tiene artes marciales. Muévelas a otro grupo o elimínalas primero en "Artes marciales".',
     campos: [
       { key: 'nombre', label: 'Nombre del grupo', type: 'text', required: true },
-      { key: 'escritura', label: 'Símbolo o escritura (ej. 武道)', type: 'text' },
-      { key: 'descripcion', label: 'Descripción', type: 'textarea' },
-      { key: 'artes', label: 'Estilos incluidos (separados por coma)', type: 'tags' },
+      { key: 'escritura', label: 'Símbolo o escritura que sale de fondo (ej. 武道)', type: 'text' },
+      { key: 'descripcion', label: 'Descripción. Deja una línea en blanco entre párrafos', type: 'textarea', rows: 6 },
       { key: 'imagen_url', label: 'Imagen (opcional)', type: 'image' },
       { key: 'orden', label: 'Orden en la página', type: 'number' },
+    ],
+  },
+  artes: {
+    titulo: 'Artes marciales',
+    singular: 'arte marcial',
+    nuevo: 'Añadir arte marcial',
+    ayuda: 'Cada arte marcial tiene su propia página dentro de su grupo.',
+    select: '*, disciplinas(nombre)',
+    orden: [{ col: 'disciplina_id', asc: true }, { col: 'orden', asc: true }],
+    lista: (r) => [r.nombre, r.disciplinas?.nombre ?? 'Sin grupo'],
+    campos: [
+      { key: 'nombre', label: 'Nombre', type: 'text', required: true },
+      { key: 'disciplina_id', label: 'Grupo al que pertenece', type: 'select', from: 'disciplinas', optionLabel: 'nombre', required: true },
+      { key: 'origen', label: 'País o región de origen', type: 'text' },
+      { key: 'descripcion', label: 'Descripción. Deja una línea en blanco entre párrafos', type: 'textarea', rows: 8 },
+      { key: 'imagen_url', label: 'Foto', type: 'image' },
+      { key: 'orden', label: 'Orden dentro del grupo', type: 'number' },
     ],
   },
   eventos: {
     titulo: 'Eventos',
     singular: 'evento',
-    orden: { col: 'fecha', asc: false },
+    orden: [{ col: 'fecha', asc: false }],
     lista: (r) => [r.titulo, r.fecha],
     campos: [
       { key: 'titulo', label: 'Título', type: 'text', required: true },
@@ -47,7 +67,7 @@ export const TABLAS = {
   directiva: {
     titulo: 'Directiva',
     singular: 'miembro',
-    orden: { col: 'orden', asc: true },
+    orden: [{ col: 'orden', asc: true }],
     lista: (r) => [r.nombre, r.cargo],
     campos: [
       { key: 'nombre', label: 'Nombre completo', type: 'text', required: true },
@@ -59,7 +79,7 @@ export const TABLAS = {
   noticias: {
     titulo: 'Noticias',
     singular: 'noticia',
-    orden: { col: 'fecha', asc: false },
+    orden: [{ col: 'fecha', asc: false }],
     lista: (r) => [r.titulo, `${r.fecha}${r.publicado ? '' : ' · borrador'}`],
     campos: [
       { key: 'titulo', label: 'Título', type: 'text', required: true },
@@ -73,7 +93,7 @@ export const TABLAS = {
   valores: {
     titulo: 'Valores',
     singular: 'valor',
-    orden: { col: 'orden', asc: true },
+    orden: [{ col: 'orden', asc: true }],
     lista: (r) => [r.titulo, ''],
     campos: [
       { key: 'titulo', label: 'Valor', type: 'text', required: true },

@@ -19,14 +19,22 @@ const insert = (table, rows) => {
 
 const ajustesRows = Object.entries(seed.ajustes).map(([clave, valor]) => ({ clave, valor }));
 
+// Artes: se enlazan a su grupo por el orden del grupo
+const artesSql = seed.artes.length
+  ? `insert into public.artes (disciplina_id, nombre, origen, descripcion, orden)\nselect d.id, a.nombre, a.origen, a.descripcion, a.orden from (values\n${seed.artes
+      .map((a) => `  (${a.grupo}, ${q(a.nombre)}, ${q(a.origen)}, ${q(a.descripcion)}, ${a.orden})`)
+      .join(',\n')}\n) as a(grupo, nombre, origen, descripcion, orden)\njoin public.disciplinas d on d.orden = a.grupo;\n`
+  : '';
+
 const sql = `-- Contenido inicial de la ACAM (generado con npm run seed-sql)
 -- Ejecutar después de schema.sql. Borra el contenido actual de estas tablas.
 
-truncate public.valores, public.disciplinas, public.eventos, public.directiva restart identity;
+truncate public.artes, public.valores, public.disciplinas, public.eventos, public.directiva restart identity;
 
 ${insert('ajustes', ajustesRows).replace(/;\n$/, '\non conflict (clave) do update set valor = excluded.valor;\n')}
 ${insert('valores', seed.valores)}
 ${insert('disciplinas', seed.disciplinas)}
+${artesSql}
 ${insert('eventos', seed.eventos)}
 ${insert('directiva', seed.directiva)}
 `;

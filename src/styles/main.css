@@ -267,7 +267,7 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.05; }
 .styles-box h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem; }
 .styles-box ul { list-style: none; margin: 0 0 1.5rem; padding: 0; }
 .styles-box li { padding: .625rem 0; border-bottom: 1px solid var(--gris-2); font-weight: 600; font-size: 1.125rem; }
-.styles-box p { color: var(--gris-3); font-size: .9375rem; }
+.styles-box p { color: var(--texto); font-size: 1rem; }
 @media (max-width: 860px) { .disc-detail { grid-template-columns: 1fr; } .styles-box { position: static; } }
 
 /* ---------- Eventos: línea de tiempo ---------- */
@@ -412,3 +412,79 @@ div.person-photo:empty {
 main { min-height: 60vh; }
 .nav .nav-cta.is-active { color: #fff; background: var(--rojo-osc); }
 .about .h2 { margin-bottom: 1.5rem; }
+
+/* ---------- Utilidades ---------- */
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---------- Disciplinas: buscador e índice ---------- */
+.section-search { padding: clamp(2.5rem, 5vw, 3.5rem) 0 0; }
+.search { max-width: 640px; }
+.search label { display: block; font-weight: 700; font-size: 1.125rem; margin-bottom: .5rem; }
+.search-row { display: flex; gap: .75rem; flex-wrap: wrap; }
+.search input {
+  flex: 1 1 260px; min-height: 52px; font: inherit; font-size: 1.125rem; padding: .75rem 1rem;
+  border: 2px solid var(--grafito); border-radius: var(--radius); background: #fff; color: var(--texto);
+}
+.search input:focus { outline: none; border-color: var(--rojo); box-shadow: 0 0 0 4px rgba(200, 16, 46, .15); }
+.search-row .btn { min-height: 52px; }
+.search-status { min-height: 1.5em; margin: .75rem 0 0; color: var(--gris-3); }
+.group-index { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
+.group-index a {
+  text-decoration: none; padding: .5rem 1rem; border: 1px solid var(--gris-2); border-radius: 999px;
+  font-weight: 600; font-size: .9375rem; color: var(--grafito); min-height: 44px; display: inline-flex; align-items: center;
+}
+.group-index a:hover { border-color: var(--rojo); color: var(--rojo); }
+
+.section-groups { padding-top: clamp(2rem, 4vw, 3rem); }
+.group { padding: 2rem 0 2.5rem; border-top: 2px solid var(--grafito); scroll-margin-top: calc(var(--header-h) + 1rem); }
+.group + .group { margin-top: .5rem; }
+.group-head { display: grid; grid-template-columns: 6rem minmax(0, 1fr) auto; gap: 1.5rem; align-items: center; margin-bottom: 1.5rem; }
+.group-script { font-size: 3rem; font-weight: 900; line-height: 1; color: #b9bec6; font-variation-settings: 'wdth' 62; white-space: nowrap;
+  font-family: var(--font), 'Noto Sans JP', 'Noto Sans KR', 'Microsoft YaHei', 'Malgun Gothic', sans-serif; }
+.group-name { font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 800; font-variation-settings: 'wdth' 75; line-height: 1.1; }
+.group-name a { text-decoration: none; }
+.group-name a:hover { color: var(--rojo); }
+.group-count { margin: .25rem 0 0; color: var(--gris-3); }
+.arte-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .75rem; }
+.arte-list a {
+  display: grid; gap: .125rem; padding: 1rem 1.25rem; min-height: 64px; text-decoration: none;
+  background: var(--gris-1); border-radius: var(--radius); border-left: 4px solid transparent; transition: border-color .15s, background-color .15s;
+}
+.arte-list a:hover, .arte-list a:focus-visible { border-left-color: var(--rojo); background: #e8eaed; }
+.arte-list-name { font-weight: 700; font-size: 1.125rem; color: var(--grafito); }
+.arte-list-origen { font-size: .875rem; color: var(--gris-3); }
+@media (max-width: 760px) {
+  .group-head { grid-template-columns: 3.5rem minmax(0, 1fr); gap: 1rem; }
+  .group-script { font-size: 1.5rem; }
+  .group-more { grid-column: 1 / -1; justify-self: start; }
+}
+
+/* ---------- Tarjetas de artes ---------- */
+.arte-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; }
+.arte-card { display: flex; flex-direction: column; background: #fff; border-radius: var(--radius); text-decoration: none; color: inherit; border-top: 4px solid var(--grafito); transition: border-color .15s; overflow: hidden; }
+.arte-card img { aspect-ratio: 16 / 10; width: 100%; object-fit: cover; }
+.arte-card-body { display: flex; flex-direction: column; gap: .375rem; padding: 1.25rem 1.375rem 1.5rem; flex: 1; }
+.arte-card-name { font-size: 1.5rem; font-weight: 800; font-variation-settings: 'wdth' 75; line-height: 1.1; }
+.arte-card-origen { color: var(--rojo); font-weight: 600; font-size: .875rem; }
+.arte-card-text { color: var(--gris-3); font-size: .975rem; line-height: 1.55; }
+.arte-card-go { margin-top: auto; padding-top: .75rem; font-weight: 600; font-size: .9375rem; color: var(--grafito); text-decoration: underline; text-decoration-color: var(--rojo); text-underline-offset: 4px; }
+.arte-card:hover, .arte-card:focus-visible { border-top-color: var(--rojo); }
+.arte-card:hover .arte-card-name { color: var(--rojo); }
+
+/* ---------- Página de un arte ---------- */
+.arte-meta { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; margin: 1.75rem 0 0; position: relative; z-index: 1; }
+.arte-meta dt { font-size: .875rem; color: var(--gris-3); }
+.arte-meta dd { margin: 0; font-weight: 700; font-size: 1.125rem; }
+.arte-meta a { text-decoration-color: var(--rojo); text-underline-offset: 3px; }
+.prose-lead-img { width: 100%; border-radius: var(--radius); margin-bottom: 2rem; }
+.disc-detail .prose .prose-lead-img + p { font-size: 1.25rem; line-height: 1.55; }
+.styles-box-back { margin: 1.25rem 0 0; }
+.styles-box h2 { line-height: 1.25; }
+.search input::-webkit-search-cancel-button { display: none; }
+@media (max-width: 560px) {
+  .arte-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+  .arte-list a { padding: .875rem 1rem; }
+  .arte-list-name { font-size: 1rem; }
+  .disc-hero-script { display: none; }
+}

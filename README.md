@@ -2,7 +2,7 @@
 
 Sitio de la Asociación Cubana de Artes Marciales, con panel de administración y base de datos.
 
-- **Sitio público (multipágina):** Inicio, Nosotros, Disciplinas (y una página por cada grupo), Eventos, Directiva, Noticias (y una página por noticia) y Contacto
+- **Sitio público (multipágina):** Inicio, Nosotros, Disciplinas (con buscador; una página por cada grupo y otra por cada arte marcial), Eventos, Directiva, Noticias (y una página por noticia) y Contacto
 - **Panel de administración:** `admin.html` (no está enlazado en el menú; se entra escribiendo `/admin.html` en la dirección)
 - **Base de datos:** Supabase (PostgreSQL, plan gratuito)
 - **Hosting:** GitHub Pages (gratis), con publicación automática en cada `git push`
@@ -12,7 +12,7 @@ Si todavía no se ha conectado Supabase, el sitio funciona igual y muestra el co
 ## Cómo está organizado
 
 ```
-*.html                Una página por archivo (index, nosotros, disciplinas, disciplina, eventos,
+*.html                Una página por archivo (index, nosotros, disciplinas, disciplina, arte, eventos,
                       directiva, noticias, noticia, contacto) + admin.html
 partials/             Header, footer, <head> y bloque "Únete": se escriben una vez y se
                       insertan en todas las páginas con <!-- @include nombre -->
@@ -30,7 +30,7 @@ supabase/seed.sql     Contenido inicial (se genera con npm run seed-sql)
 
 ## Qué se puede editar desde el panel
 
-Textos de portada, "Sobre nosotros", misión, datos de contacto y redes · Disciplinas (añadir grupos, estilos, imagen, orden) · Eventos (con foto) · Directiva (con foto y orden; el número 1 sale destacado) · Noticias (borrador o publicada; la sección aparece sola cuando hay alguna publicada) · Valores · Mensajes recibidos desde el formulario de contacto.
+Textos de portada, "Sobre nosotros", misión, datos de contacto y redes · Grupos de disciplinas · Artes marciales (cada una con su página: grupo, origen, descripción, foto, orden) · Eventos (con foto) · Directiva (con foto y orden; el número 1 sale destacado) · Noticias (borrador o publicada; la sección aparece sola cuando hay alguna publicada) · Valores · Mensajes recibidos desde el formulario de contacto.
 
 ## Puesta en marcha (una sola vez)
 
